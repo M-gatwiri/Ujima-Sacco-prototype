@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ujima SACCO - Member Portal Prototype</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+</head>
+
+<body class="bg-gray-50 font-sans antialiased">
+
+    <!-- Navbar -->
+    <nav class="bg-emerald-700 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                
+                <div class="flex items-center space-x-3">
+                    <i class="fa-solid fa-building-columns text-2xl text-emerald-300"></i>
+                    <span class="font-bold text-xl tracking-wide">
+                        Ujima SACCO
+                    </span>
+                </div>
+
+                <span class="bg-emerald-800 text-xs text-emerald-200 px-3 py-1 rounded-full font-mono">
+                    PLP Live Prototype v1.0
+                </span>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-3xl mx-auto px-4 py-10">
+
+        <!-- Header -->
+        <div class="mb-8 text-center sm:text-left">
+            <h1 class="text-3xl font-extrabold text-gray-900 tracking-tight">
+                Credit Appraisal & Application Portal
+            </h1>
+
+            <p class="mt-2 text-sm text-gray-600">
+                Submit your member details below to route data through the automated credit scoring backend.
+            </p>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8">
+
+            <form id="saccoApplicationForm" class="space-y-6">
+
+                <!-- Member Information -->
+                <div class="border-b border-gray-100 pb-5">
+
+                    <h2 class="text-lg font-semibold text-gray-800 mb-4">
+                        <i class="fa-solid fa-user text-emerald-600 mr-2"></i>
+                        Member Information
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="memberName"
+                                required
+                                placeholder="e.g. Jane Doe"
+                                class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all"
+                            />
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">
+                                Phone Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="memberPhone"
+                                required
+                                placeholder="e.g. 0720910199"
+                                class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all"
+                            />
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Financial Information -->
+                <div class="border-b border-gray-100 pb-5">
+
+                    <h2 class="text-lg font-semibold text-gray-800 mb-4">
+                        <i class="fa-solid fa-wallet text-emerald-600 mr-2"></i>
+                        Financial & Regional Appraisal
+                    </h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">
+                                Location / Branch
+                            </label>
+
+                            <input
+                                type="text"
+                                id="memberLocation"
+                                required
+                                placeholder="e.g. Bamburi, Mombasa"
+                                class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all"
+                            />
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1">
+                                Primary Produce / Enterprise
+                            </label>
+
+                            <input
+                                type="text"
+                                id="memberProduce"
+                                required
+                                placeholder="e.g. Maize Farming, Retail"
+                                class="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition-all"
+                            />
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button
+                    type="submit"
+                    id="submitBtn"
+                    class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-lg shadow-sm transition-all duration-150 flex items-center justify-center space-x-2"
+                >
+                    <span>Submit Application</span>
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+
+            </form>
+
+            <!-- Status Alert -->
+            <div
+                id="statusAlert"
+                class="hidden mt-6 p-4 rounded-xl flex items-start space-x-3"
+            >
+                <i id="alertIcon" class="text-xl mt-0.5"></i>
+
+                <div>
+                    <h3 id="alertTitle" class="font-bold text-sm"></h3>
+                    <p id="alertMessage" class="text-xs mt-1 text-gray-600"></p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        // Replace with your actual n8n webhook URL
+        const N8N_WEBHOOK_URL = "YOUR_N8N_WEBHOOK_URL_HERE";
+
+        const form = document.getElementById("saccoApplicationForm");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const submitBtn = document.getElementById("submitBtn");
+            const statusAlert = document.getElementById("statusAlert");
+            const alertIcon = document.getElementById("alertIcon");
+            const alertTitle = document.getElementById("alertTitle");
+            const alertMessage = document.getElementById("alertMessage");
+
+            // Loading state
+            submitBtn.disabled = true;
+
+            submitBtn.innerHTML = `
+                <i class="fa-solid fa-circle-notch animate-spin mr-2"></i>
+                <span>Processing Appraisal...</span>
+            `;
+
+            // Form payload
+            const payload = {
+                name: document.getElementById("memberName").value,
+                phone: document.getElementById("memberPhone").value,
+                location: document.getElementById("memberLocation").value,
+                produce: document.getElementById("memberProduce").value
+            };
+
+            try {
+
+                const response = await fetch(N8N_WEBHOOK_URL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error("Server error");
+                }
+
+                let data = {};
+
+                try {
+                    data = await response.json();
+                } catch {
+                    data = {
+                        message: "Application submitted successfully."
+                    };
+                }
+
+                // Success Alert
+                statusAlert.className =
+                    "mt-6 p-4 rounded-xl flex items-start space-x-3 bg-emerald-50 border border-emerald-200 text-emerald-800";
+
+                alertIcon.className =
+                    "fa-solid fa-circle-check text-emerald-600 text-xl mt-0.5";
+
+                alertTitle.innerText =
+                    "Application Transmitted Successfully";
+
+                alertMessage.innerText =
+                    data.message ||
+                    "Data has been successfully written to the ledger.";
+
+                // Reset form
+                form.reset();
+
+            } catch (error) {
+
+                // Error Alert
+                statusAlert.className =
+                    "mt-6 p-4 rounded-xl flex items-start space-x-3 bg-rose-50 border border-rose-200 text-rose-800";
+
+                alertIcon.className =
+                    "fa-solid fa-circle-xmark text-rose-600 text-xl mt-0.5";
+
+                alertTitle.innerText = "Transmission Failure";
+
+                alertMessage.innerText =
+                    "Could not communicate with the backend pipeline. Verify that your n8n workflow is active and the webhook URL is correct.";
+
+                console.error(error);
+
+            } finally {
+
+                // Restore button
+                submitBtn.disabled = false;
+
+                submitBtn.innerHTML = `
+                    <span>Submit Application</span>
+                    <i class="fa-solid fa-paper-plane"></i>
+                `;
+
+                statusAlert.classList.remove("hidden");
+            }
+        });
+    </script>
+
+</body>
+</html>
